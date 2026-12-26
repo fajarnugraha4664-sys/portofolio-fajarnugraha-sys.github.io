@@ -209,6 +209,7 @@ const DATA = {
   "ket": "Aplikasi web berbasis Laravel untuk mengelola inventaris dan peminjaman perangkat IT, dengan peran admin dan user.",
   "img": "aset",
   "link": "https://github.com/fajarnugraha4664-sys/aset-it",
+  "demo": {"url": "https://aset-it-production.up.railway.app", "email": "fajarn@gmail.com", "sandi": "fajarN12345"},
   "tech": [
    "PHP",
    "Laravel",
@@ -283,7 +284,9 @@ function bukaProyek(p) {
   proyek.innerHTML = `<button class="btn kembali">${I("arrow-left")} Back</button> <span class="ringkas">&nbsp;Projects › ${p.judul}</span>
   <div class="duo"><div><h1 class="grad">${p.judul}</h1><p>${p.ket}</p>
     <div class="baris">${p.tech.length ? `<span class="pil">${I("code-xml")} ${p.tech.length} Teknologi</span>` : ""}<span class="pil">${I("layers")} ${p.fitur.length} Fitur Utama</span></div>
+    ${p.demo ? `<a class="btn isi" target="_blank" href="${p.demo.url}">${I("external-link")} Live Demo</a> ` : ""}
     ${p.link ? `<a class="btn" target="_blank" href="${p.link}">${I("github")} GitHub</a>` : ""}
+    ${p.demo ? `<div class="kartu" style="margin-top:20px;overflow-wrap:anywhere"><h3>${I("user")} Akun Demo</h3><p>Email: <b>${p.demo.email}</b><br>Password: <b>${p.demo.sandi}</b></p></div>` : ""}
     ${p.tech.length ? `<h3 style="margin-top:24px">${I("code-xml")} Technologies Used</h3><div class="baris">${p.tech.map(t => `<span class="chip">${t}</span>`).join("")}</div>` : ""}
   </div><div><img src="img/${p.img}.jpg" alt="${p.judul}"><div class="kartu" style="margin-top:20px"><h3>${I("star")} Key Features</h3><ul>${p.fitur.map(f => `<li>${f}</li>`).join("")}</ul></div></div></div>`;
   proyek.querySelector(".kembali").onclick = () => proyek.close();
